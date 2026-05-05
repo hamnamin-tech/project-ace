@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compass Direction Finder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-card">
+      <div>
+        <p class="eyebrow">Compass & Direction Finder</p>
+        <h1>Find Qibla, Cardinal Directions, or Continents</h1>
+        <p class="hero-copy">Use your browser location and heading data to point you toward the right direction. Tap start, choose a target, and watch the compass needle move.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="compass-glow"></div>
+        <div class="compass-card">
+          <div class="compass-ring">
+            <div class="compass-face" id="compassFace">
+              <div class="compass-ticks"></div>
+              <div class="compass-needle" id="needle"></div>
+              <div class="compass-center"></div>
+              <span class="label label-n">N</span>
+              <span class="label label-e">E</span>
+              <span class="label label-s">S</span>
+              <span class="label label-w">W</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="controls-card">
+      <section class="panel">
+        <div class="panel-row">
+          <label for="targetSelect">Choose direction search</label>
+          <select id="targetSelect" aria-label="Choose direction search">
+            <option value="qibla">Qibla direction</option>
+            <option value="north">North</option>
+            <option value="east">East</option>
+            <option value="south">South</option>
+            <option value="west">West</option>
+            <option value="north-america">North America</option>
+            <option value="south-america">South America</option>
+            <option value="europe">Europe</option>
+            <option value="asia">Asia</option>
+            <option value="africa">Africa</option>
+            <option value="australia">Australia</option>
+            <option value="antarctica">Antarctica</option>
+          </select>
+        </div>
+
+        <div class="panel-row button-row">
+          <button id="startButton" class="button primary">Start direction search</button>
+          <button id="resetButton" class="button secondary">Reset</button>
+        </div>
+
+        <div class="status-grid">
+          <article class="status-card">
+            <p class="status-title">Current heading</p>
+            <p id="headingValue" class="status-value">--</p>
+          </article>
+          <article class="status-card">
+            <p class="status-title">Target</p>
+            <p id="targetValue" class="status-value">Qibla direction</p>
+          </article>
+          <article class="status-card">
+            <p class="status-title">Suggested turn</p>
+            <p id="turnValue" class="status-value">Press start</p>
+          </article>
+          <article class="status-card">
+            <p class="status-title">Needle motion</p>
+            <p id="gyroValue" class="status-value">Waiting</p>
+          </article>
+        </div>
+
+        <div class="info-block">
+          <p id="infoText">Your browser location and heading data will power the compass. If your device does not support orientation, use the bearing readout as a guide.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
